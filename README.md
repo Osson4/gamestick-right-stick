@@ -2,6 +2,17 @@
 
 [Guida in italiano](ITALIANO.md) · [USB investigation and measurements](INVESTIGATION.md) · [AI agent setup guide](AGENTS.md)
 
+## [Download the Windows ZIP](https://github.com/Osson4/gamestick-right-stick/archive/refs/heads/main.zip)
+
+**Right stick pressing buttons 1–4? Try `Activate.cmd` first.** This experimental workaround is for compatible Twin USB Joystick receivers with two wireless pads. It needs [Python 3.10+ for Windows](https://www.python.org/downloads/windows/) and runs without administrator privileges.
+
+1. **Extract all** files from the ZIP. Keep `Activate.cmd` and `gamestick.py` together. Close the game and any virtual pad wrappers.
+2. Plug in one receiver, wake both pads and wait a few seconds. Double-click **`Activate.cmd`** in the extracted folder.
+3. **Only if prompted**, unplug the receiver for four seconds and reconnect it to the **same USB port**. Leave it connected. If you see `Windows error 31`, wait for the final message.
+4. When the Windows controller panel opens, select each pad and choose **Properties → Test**. Move both sticks together. The right stick should move its own axes without lighting the face buttons. You can now close the tool and start your game.
+
+If Python is missing, install it with the `python` or `py` command enabled and reopen `Activate.cmd`. No extra packages are needed. If the panel does not open after success, press **Win + R** and enter `joy.cpl`. [Troubleshooting](#if-it-does-not-switch)
+
 ## Why the camera would not move
 
 Moving the right stick lit up **buttons 1–4** in Windows (`joy.cpl`). The receiver sent the same signals for stick directions and face buttons, so a game like *Outward* could not tell a camera movement from a button press. The same pads exposed separate stick axes on the GameStick console.
@@ -29,15 +40,9 @@ The script sends no explicit mode-selection command. We observed the profile cha
 
 Names and IDs can be shared by different products. The startup identity and the two matching HID collections matter. A generic `0810:0001` label alone does not establish compatibility.
 
-## Try it
+## Using Steam
 
-1. Install [Python for Windows](https://www.python.org/downloads/windows/) 3.10 or later with `python` or `py` available. The original setup used 64-bit Python 3.12. No pip packages are needed.
-2. Choose **Code → Download ZIP** on GitHub and extract the entire folder. Close the game and any virtual pad wrappers. Plug in one receiver normally, turn on both pads and wait a few seconds.
-3. Double-click **`Activate.cmd`** as a normal user. If it already reports `20BC:5500` with both interfaces ready, leave the receiver connected.
-4. When prompted, unplug **only the controller receiver** for four seconds. Plug it back into **the same USB port** while the script runs. No button combination is required.
-5. Wait for `20BC:5500 detected`. A preceding `Windows error 31` can occur during the switch. Check the final result before unplugging again.
-6. Press **Win + R**, enter `joy.cpl` and open **Properties → Test** for each pad. Move the left stick, then the right, then both. On our pads X/Y and Z/Rz moved separately. Pressing the four face buttons left both sticks centered.
-7. Launch Steam and your game. Our use case was *Outward*. If Windows sees four working axes but the game does not, check the Steam controller test and the game's Steam Input layout.
+If Windows sees four working axes but the game does not, check the Steam controller test and the game’s Steam Input layout. Our test game was *Outward*.
 
 The program can close after activation. It installs no driver or service, writes no registry values, sends no output reports and requires no Linux installation. A normal unplug and reconnect can restore the old profile. Run the tool again if needed.
 
@@ -53,3 +58,9 @@ From a terminal in the extracted folder, `python -I -S gamestick.py --check` lis
 ### Share results
 
 Open an issue with Windows and Python versions, receiver model, profile IDs before and after, and what each stick and the face buttons did. Omit serial numbers, full device paths, usernames, screenshots with account details and raw USB traces.
+
+## Credits and license
+
+Osson4 used **ChatGPT 6.3 Astra (medium reasoning)** for the investigation, code, tests and documentation. The owner performed the physical USB reconnections and controller movements and confirmed the result on the original setup.
+
+The [MIT License](LICENSE) allows free use, modification and redistribution, including commercial use. Keep the copyright and permission notices with copies or substantial portions. This independent project uses product names only to identify the hardware and software tested.
