@@ -1,8 +1,21 @@
 # GameStick right stick fix for Windows
 
-[Guida in italiano](ITALIANO.md) · [USB investigation and measurements](INVESTIGATION.md)
+[Guida in italiano](ITALIANO.md) · [USB investigation and measurements](INVESTIGATION.md) · [AI agent setup guide](AGENTS.md)
 
-**Does the right stick press buttons 1, 2, 3 and 4 in `joy.cpl`?** On one GameStick kit with two wireless pads sharing a Twin USB Joystick receiver, we recovered independent camera control by requesting two HID reports during USB startup. Steam then detected two Betop BFM Gamepads. Both pads delivered four independent axes.
+## Why the camera would not move
+
+Moving the right stick lit up **buttons 1–4** in Windows (`joy.cpl`). The receiver sent the same signals for stick directions and face buttons, so a game like *Outward* could not tell a camera movement from a button press. The same pads exposed separate stick axes on the GameStick console.
+
+On our Windows 11 PC, an early USB read during reconnection was followed by a switch to a different receiver profile. Steam recognized two **Betop BFM Gamepads**. Both pads then reported independent left and right sticks.
+
+## What the code does
+
+1. **Finds the receiver.** [Activate.cmd](Activate.cmd) starts [gamestick.py](gamestick.py) with Python 3.10+. The script reads Windows device records and checks for exactly one connected receiver matching either settled profile below. If the working profile is already active, it skips the reconnect.
+2. **Prepares for the brief startup window.** For the legacy profile, the script looks up two cached HID collections (`Col01` and `Col02`) for that port. It asks you to unplug the receiver for four seconds and reconnect it to the same port.
+3. **Requests input during startup.** When `2563:0555` appears, two threads try to open the collections for reading. Each checks for a joystick with an eight-byte input report and a report ID of 1 or 2, then calls `HidD_GetInputReport` once if those checks pass.
+4. **Checks the outcome.** The script looks for `20BC:5500` on that port and checks that Windows reports both gamepad interfaces (`MI_00` and `MI_01`). The final check in `joy.cpl` tells you whether the physical sticks actually work.
+
+The script sends no explicit mode-selection command. We observed the profile change twice after the early requests, even though Windows returned **error 31** on those reads. The firmware's decision rule remains unknown. Once active, the receiver sends the inputs directly to Windows. You can close the script.
 
 **Experimental.** The original port-specific tool worked on one Windows 11 PC with one receiver. The portable code here replaces hard-coded device paths with automatic discovery. It passed simulated tests and found the original cached interfaces. A complete reconnect with this portable build still needs confirmation.
 
