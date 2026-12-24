@@ -2,6 +2,17 @@
 
 [English](README.md) · [Misure e dettagli USB](INVESTIGATION.md) · [Guida per agenti AI](AGENTS.md)
 
+## [Scarica lo ZIP per Windows](https://github.com/Osson4/gamestick-right-stick/archive/refs/heads/main.zip)
+
+**La levetta destra attiva i pulsanti 1–4? Prova prima `Activate.cmd`.** Il programma è sperimentale e richiede [Python 3.10 o successivo per Windows](https://www.python.org/downloads/windows/). Puoi usarlo senza privilegi di amministratore.
+
+1. Sullo ZIP scegli **Estrai tutto**. Lascia `Activate.cmd` e `gamestick.py` nella stessa cartella. Chiudi il gioco e gli eventuali programmi che creano pad virtuali.
+2. Collega un solo ricevitore, accendi entrambi i pad e attendi qualche secondo. Fai doppio clic su **`Activate.cmd`** nella cartella estratta.
+3. **Solo se compare “Unplug ONLY”**, scollega il ricevitore per quattro secondi e reinseriscilo nella **stessa porta USB**. Lascialo collegato. Se leggi `Windows error 31`, attendi il messaggio finale.
+4. Quando si apre il pannello dei controller, scegli **Proprietà → Test** per ciascun pad. Muovi le due levette insieme. La destra deve spostare i propri assi senza accendere i pulsanti frontali. Puoi chiudere il programma e avviare il gioco.
+
+Se manca Python, installalo abilitando il comando `python` o `py`, poi riapri `Activate.cmd`. Non servono pacchetti aggiuntivi. Se il pannello non si apre dopo l’attivazione, premi **Win + R** e digita `joy.cpl`. [Se non funziona](#se-non-funziona)
+
 Se muovendo la levetta destra si accendono i pulsanti 1, 2, 3 e 4 in `joy.cpl`, il problema può dipendere dal profilo USB del ricevitore. Sul kit provato, due pad wireless con un unico ricevitore, siamo riusciti a muovere il personaggio e orientare la visuale con comandi indipendenti.
 
 La procedura originale ha funzionato su un PC Windows 11. Questa versione sperimentale cerca automaticamente la porta e le interfacce. Abbiamo verificato il rilevamento dei dati memorizzati da Windows e i test simulati. Resta da ripetere sul ricevitore l’intera procedura con la versione portabile.
@@ -17,16 +28,9 @@ Con il profilo `0810:0001`, il ricevitore inviava gli stessi segnali per le dire
 
 Abbiamo osservato due volte il cambio di profilo dopo queste letture, anche con errore 31. Il codice non invia un comando esplicito di cambio modalità. Il criterio usato dal firmware rimane sconosciuto. Una volta attivato il profilo, il ricevitore comunica direttamente con Windows.
 
-## Procedura
+## Uso con Steam
 
-1. Installa [Python per Windows](https://www.python.org/downloads/windows/) dalla versione 3.10 in poi. Abilita il comando `python` o `py`. Non servono pacchetti aggiuntivi.
-2. Su GitHub scegli **Code → Download ZIP** ed estrai la cartella intera. Chiudi il gioco e gli eventuali programmi che creano pad virtuali.
-3. Collega normalmente un solo ricevitore, accendi entrambi i controller e attendi qualche secondo.
-4. Fai doppio clic su **`Activate.cmd`** senza privilegi di amministratore. Se il programma conferma che `20BC:5500` è già attivo con entrambe le interfacce, lascia tutto collegato.
-5. Quando leggi **Unplug ONLY the gamepad receiver**, stacca solo il ricevitore dei pad per quattro secondi e reinseriscilo nella **stessa porta USB**. Tieni aperta la finestra. Non occorre premere MODE o SELECT.
-6. Attendi **20BC:5500 detected**. Se prima compare `Windows error 31`, lascia proseguire il programma. Durante le nostre prove la lettura ha restituito quell’errore anche quando il ricevitore è passato al profilo desiderato.
-7. Premi **Win + R**, digita `joy.cpl` e apri **Proprietà → Test** per ciascun controller. Gira le due levette prima separatamente e poi insieme. Sul nostro kit la sinistra muoveva X/Y e la destra Z/Rz. I quattro pulsanti frontali restavano indipendenti.
-8. Avvia Steam e il gioco. Steam riconosceva i due pad come **Betop BFM Gamepad**. Abbiamo cercato questa soluzione per *Outward*. Se le levette funzionano in Windows ma il gioco non risponde, verifica la configurazione di Steam Input per quel titolo.
+Sul kit provato Steam riconosceva due **Betop BFM Gamepad**. Se le levette funzionano in Windows ma il gioco non risponde, verifica la configurazione di Steam Input per quel titolo.
 
 Puoi chiudere il programma dopo l’attivazione. Se scolleghi il ricevitore, al collegamento successivo potrebbe tornare il profilo iniziale. In quel caso ripeti la procedura.
 
@@ -39,3 +43,9 @@ Il nostro ricevitore compariva per circa un quarto di secondo come `2563:0555` e
 - Per controllare i profili senza interrogare i pad, esegui `python -I -S gamestick.py --check` dalla cartella estratta. Windows conserva le informazioni delle porte anche dopo lo scollegamento.
 
 Non occorre modificare driver, formattare chiavette o installare Linux. Per segnalare un problema bastano modello, versioni di Windows e Python, codici VID/PID e comportamento dei due pad. Evita di pubblicare percorsi completi, numeri di serie e registri USB.
+
+## Crediti e licenza
+
+Osson4 ha utilizzato **ChatGPT 6.3 Astra (livello di ragionamento medio)** per la diagnosi, la scrittura del codice, i test e la documentazione. Il proprietario ha effettuato le riconnessioni USB e le prove fisiche con i controller, confermando il risultato sulla configurazione originale.
+
+La [licenza MIT](LICENSE) consente di usare, modificare e ridistribuire gratuitamente il progetto, anche a fini commerciali. Conserva gli avvisi di copyright e di autorizzazione nelle copie o nelle parti sostanziali del software. Il progetto è indipendente e cita i nomi commerciali solo per identificare i prodotti provati.
