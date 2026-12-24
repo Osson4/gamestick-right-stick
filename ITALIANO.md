@@ -1,10 +1,21 @@
 # GameStick su Windows · Ripristinare la levetta destra
 
-[English](README.md) · [Misure e dettagli USB](INVESTIGATION.md)
+[English](README.md) · [Misure e dettagli USB](INVESTIGATION.md) · [Guida per agenti AI](AGENTS.md)
 
 Se muovendo la levetta destra si accendono i pulsanti 1, 2, 3 e 4 in `joy.cpl`, il problema può dipendere dal profilo USB del ricevitore. Sul kit provato, due pad wireless con un unico ricevitore, siamo riusciti a muovere il personaggio e orientare la visuale con comandi indipendenti.
 
 La procedura originale ha funzionato su un PC Windows 11. Questa versione sperimentale cerca automaticamente la porta e le interfacce. Abbiamo verificato il rilevamento dei dati memorizzati da Windows e i test simulati. Resta da ripetere sul ricevitore l’intera procedura con la versione portabile.
+
+## Cosa fa il programma
+
+Con il profilo `0810:0001`, il ricevitore inviava gli stessi segnali per le direzioni della levetta destra e per i quattro pulsanti frontali. Il gioco non poteva distinguere un movimento della visuale dalla pressione di un tasto.
+
+1. `Activate.cmd` avvia `gamestick.py`. Lo script controlla che sia collegato un solo ricevitore tra quelli riconosciuti. Se il profilo `20BC:5500` è già attivo, passa direttamente alla verifica delle interfacce.
+2. Con il profilo iniziale `0810:0001` cerca le due interfacce HID di avvio memorizzate da Windows per quella porta. Poi chiede di scollegare e reinserire il ricevitore.
+3. Quando compare per circa un quarto di secondo l’identità `2563:0555`, il programma prova ad aprire le due interfacce in parallelo, in sola lettura. Su ciascuna verifica il tipo di dispositivo, la lunghezza di otto byte e l’identificativo del report. Se i controlli passano, esegue una sola richiesta di lettura con `HidD_GetInputReport`.
+4. Cerca il profilo `20BC:5500` sulla stessa porta e verifica la presenza delle interfacce `MI_00` e `MI_01`. Per confermare il funzionamento fisico delle levette occorre ancora provarle in `joy.cpl`.
+
+Abbiamo osservato due volte il cambio di profilo dopo queste letture, anche con errore 31. Il codice non invia un comando esplicito di cambio modalità. Il criterio usato dal firmware rimane sconosciuto. Una volta attivato il profilo, il ricevitore comunica direttamente con Windows.
 
 ## Procedura
 
