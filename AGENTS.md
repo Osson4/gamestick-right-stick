@@ -47,7 +47,7 @@ The script allows 120 seconds for the unplug/reconnect sequence. During the brie
 
 ## 4. Ask for one physical check per pad
 
-Open `joy.cpl` if available, or ask the owner to press **Win + R**, enter `joy.cpl` and choose **Properties → Test**. Wake each pad with a face button and release it before the test. Send the following checks together and ask for results by pad. Axis names may vary.
+`Activate.cmd` opens the Windows Game Controllers panel automatically on success. If it is already open, use it. When running Python directly, open `joy.cpl` if available, or ask the owner to press **Win + R**, enter `joy.cpl` and choose **Properties → Test**. Wake each pad with a face button and release it before the test. Send the following checks together and ask for results by pad. Axis names may vary.
 
 | User action | Expected observation |
 | --- | --- |
